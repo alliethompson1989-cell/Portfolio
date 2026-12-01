@@ -18,6 +18,9 @@ I bring 10+ years in technology-focused roles and 20+ years of combined technolo
 | [SQL data validation](projects/sql-validation/) | SQLite, referential integrity, integration status | Schema, seed data, checks, runner |
 | [Appointment rescheduling QA](projects/qa-test-plan/) | Functional QA, regression, authorization, accessibility | Test matrix, acceptance criteria, defect report |
 
+| [Cyber resilience framework](projects/cyber-resilience/) | Operational independence, recovery governance | Proposed framework, fictional healthcare case |
+| [AI response quality evaluation](projects/ai-response-quality/) | AI QA, factual grounding, regression | Synthetic cases, rubric, defect report |
+
 These are self-contained technical demonstrations built around fictional systems and synthetic data. They illustrate my approach, not confidential client work or production deliverables.
 
 ## How I work
