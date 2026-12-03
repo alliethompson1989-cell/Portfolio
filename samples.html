@@ -13,8 +13,10 @@
 * {
     box-sizing:border-box
 }
-html {
-    scroll-behavior:smooth
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior:smooth
+    }
 }
 body {
     margin:0;
@@ -110,7 +112,7 @@ h1 em {
     font-size:11px;
     letter-spacing:2px;
     text-transform:uppercase;
-    color:#5c8068;
+    color:#506f5b;
     font-weight:900
 }
 h2 {
