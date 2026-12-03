@@ -10,6 +10,8 @@ I bring 10+ years in technology-focused roles and 20+ years of combined technolo
 **LinkedIn:** [allie-rodrigues](https://www.linkedin.com/in/allie-rodrigues)  
 **Email:** [rodrigues.e.allie@gmail.com](mailto:rodrigues.e.allie@gmail.com)
 
+[![Portfolio validation](https://github.com/alliethompson1989-cell/Portfolio/actions/workflows/validate-portfolio.yml/badge.svg)](https://github.com/alliethompson1989-cell/Portfolio/actions/workflows/validate-portfolio.yml)
+
 ## Selected work
 
 | Sample | Focus | Included |
@@ -34,6 +36,20 @@ Try the [interactive resilience assessment](https://alliethompson1989-cell.githu
 ## Explore
 
 Open [index.html](index.html) to see the portfolio website locally, or [samples.html](samples.html) for the technical examples. The site is static HTML/CSS with no build process or external dependencies.
+
+## Reproduce the checks
+
+From the repository root, with Python 3.12 and Node.js 22:
+
+```sh
+python -m unittest discover -s projects/ticket-trend-analysis -p 'test*.py'
+python -m unittest discover -s tests -p 'test*.py'
+node --test tests/resilience.test.cjs
+```
+
+The regression checks cover malformed ticket data, duplicate identifiers, configurable aging thresholds, SQL NULL handling and resilience gate precedence. [Continuous integration results](https://github.com/alliethompson1989-cell/Portfolio/actions) are available for inspection.
+
+[Resilience design and testing notes](docs/resilience-testing.md) explain the scoring decisions and limitations. These checks do not establish production readiness or accessibility conformance.
 
 ## Background
 
