@@ -7,7 +7,7 @@ WHERE p.provider_id IS NULL;
 -- Check 2: external references appearing more than once.
 SELECT external_reference, COUNT(*) AS records
 FROM appointments
-WHERE external_reference IS NOT NULL
+WHERE external_reference IS NOT NULL AND TRIM(external_reference) <> ''
 GROUP BY external_reference
 HAVING COUNT(*) > 1;
 
@@ -16,8 +16,8 @@ HAVING COUNT(*) > 1;
 SELECT a.appointment_id, a.appointment_status, e.event_status
 FROM appointments AS a
 JOIN external_events AS e ON a.external_reference = e.external_reference
-WHERE (a.appointment_status = 'scheduled' AND e.event_status <> 'active')
-   OR (a.appointment_status = 'cancelled' AND e.event_status <> 'cancelled');
+WHERE (a.appointment_status = 'scheduled' AND (e.event_status IS NULL OR e.event_status <> 'active'))
+   OR (a.appointment_status = 'cancelled' AND (e.event_status IS NULL OR e.event_status <> 'cancelled'));
 
 -- Check 4: missing external references.
 SELECT appointment_id
