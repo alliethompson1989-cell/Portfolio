@@ -2,7 +2,10 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Allie Rodrigues">
 <meta name="description" content="Illustrative operational resilience assessment with evidence maturity and essential-service gates.">
-<title>Resilience assessment | Allie Rodrigues</title><style>body{font:16px/1.6 Arial,sans-serif;background:#f5f3ec;color:#202925;max-width:850px;margin:30px auto;padding:20px}a{color:#0e4b42}fieldset{background:#fffefa;border:1px solid #b0c5b6;border-radius:12px;margin:18px 0;padding:20px}label{display:block;margin:12px 0}select,button{font:inherit;padding:8px;max-width:100%}button{background:#0e4b42;color:white;border:0;border-radius:8px;cursor:pointer}output{display:block;background:#e5eee5;padding:20px;border-radius:12px;white-space:pre-wrap}</style>
+<title>Resilience assessment | Allie Rodrigues</title><style>body{font:16px/1.6 Arial,sans-serif;background:#f5f3ec;color:#202925;max-width:850px;margin:30px auto;padding:20px}a{color:#0e4b42}fieldset{background:#fffefa;border:1px solid #b0c5b6;border-radius:12px;margin:18px 0;padding:20px}label{display:block;margin:12px 0}select,button{font:inherit;padding:8px;max-width:100%}button{background:#0e4b42;color:white;border:0;border-radius:8px;cursor:pointer}output{display:block;background:#e5eee5;padding:20px;border-radius:12px;white-space:pre-wrap}
+select:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid #bf7a27; outline-offset: 3px; }
+@media (max-width: 480px) { fieldset { min-width: 0; padding: 12px; } select { width: 100%; } }
+</style>
 </head>
 <body>
 <a href="samples.html#resilience">Back to work samples</a><h1>Operational independence assessment</h1><p>Illustrative self-assessment for a proposed resilience framework. Not an audit or compliance certification. No answers are transmitted or stored.</p><form id="assessment"><fieldset><legend>Evidence maturity</legend><p>Rate each domain: 0 absent, 1 documented, 2 internally tested, 3 independently demonstrated. Unknown is not scored.</p><div id="domains"></div></fieldset><fieldset><legend>Essential-service gates</legend><div id="gates"></div></fieldset><button type="submit">Calculate assessment</button> <button type="reset">Reset</button></form><h2>Results</h2><output id="result" aria-live="polite">Complete the assessment to see results.</output><script>
@@ -27,6 +30,8 @@ function renderFields(containerId, questions, choices) {
         const select = document.createElement('select');
         label.textContent = question + ' ';
         select.name = containerId + index;
+        select.id = select.name;
+        label.htmlFor = select.id;
         choices.forEach(([value, text]) => select.add(new Option(text, value)));
         label.append(select);
         container.append(label);
