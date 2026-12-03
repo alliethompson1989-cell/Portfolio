@@ -1,7 +1,91 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Resilience assessment | Allie Rodrigues</title><style>body{font:16px/1.6 Arial,sans-serif;background:#f5f3ec;color:#202925;max-width:850px;margin:30px auto;padding:20px}a{color:#0e4b42}fieldset{background:#fffefa;border:1px solid #b0c5b6;border-radius:12px;margin:18px 0;padding:20px}label{display:block;margin:12px 0}select,button{font:inherit;padding:8px;max-width:100%}button{background:#0e4b42;color:white;border:0;border-radius:8px;cursor:pointer}output{display:block;background:#e5eee5;padding:20px;border-radius:12px;white-space:pre-wrap}</style><a href="samples.html#resilience">Back to work samples</a><h1>Operational independence assessment</h1><p>Illustrative self-assessment for a proposed resilience framework. Not an audit or compliance certification. No answers are transmitted or stored.</p><form id="assessment"><fieldset><legend>Evidence maturity</legend><p>Rate each domain: 0 absent, 1 documented, 2 internally tested, 3 independently demonstrated. Unknown is not scored.</p><div id="domains"></div></fieldset><fieldset><legend>Essential-service gates</legend><div id="gates"></div></fieldset><button type="submit">Calculate assessment</button> <button type="reset">Reset</button></form><h2>Results</h2><output id="result" aria-live="polite">Complete the assessment to see results.</output><script>
-const domains=['Infrastructure independence','Data sovereignty and independent backups','Human capability and offline workflows','90-day operational endurance','Verified recovery and governance'];
-const gates=['Essential patient data restored within 60 minutes (30 preferred)','Seven calendar days of operational history accessible','Essential workflows sustained for 90 days at safe reduced capacity'];
-function add(target,items,options){items.forEach((name,i)=>{const label=document.createElement('label');label.textContent=name+' ';const select=document.createElement('select');select.name=target+i;options.forEach(([v,t])=>select.add(new Option(t,v)));label.append(select);document.getElementById(target).append(label)})}
-add('domains',domains,[['','Unknown'],['0','0 — Absent'],['1','1 — Documented'],['2','2 — Internally tested'],['3','3 — Independently demonstrated']]);add('gates',gates,[['','Not verified'],['pass','Pass'],['fail','Fail']]);
-const form=document.getElementById('assessment'),result=document.getElementById('result');form.addEventListener('submit',e=>{e.preventDefault();const data=new FormData(form),d=domains.map((_,i)=>data.get('domains'+i)),g=gates.map((_,i)=>data.get('gates'+i));const score=d.includes('')?'Incomplete':d.reduce((s,v)=>s+Number(v),0)+' / 15';const status=g.includes('fail')?'FAIL — essential-service gate failed':g.includes('')||d.includes('')?'NOT VERIFIED — evidence incomplete':'Gates passed (self-reported; not certified)';result.textContent=status+'\nMaturity score: '+score+'\n\nPriorities:\n'+[...gates.filter((_,i)=>g[i]!=='pass').map(x=>'Verify or remediate: '+x),...domains.filter((_,i)=>d[i]!=='3').map(x=>'Strengthen evidence: '+x)].join('\n')+'\n\nAssign owners, document evidence, remediate failures within the proposed 30-day window and independently retest.'});form.addEventListener('reset',()=>{result.textContent='Complete the assessment to see results.'});
-</script></html>
+<!doctype html><html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Allie Rodrigues">
+<meta name="description" content="Illustrative operational resilience assessment with evidence maturity and essential-service gates.">
+<title>Resilience assessment | Allie Rodrigues</title><style>body{font:16px/1.6 Arial,sans-serif;background:#f5f3ec;color:#202925;max-width:850px;margin:30px auto;padding:20px}a{color:#0e4b42}fieldset{background:#fffefa;border:1px solid #b0c5b6;border-radius:12px;margin:18px 0;padding:20px}label{display:block;margin:12px 0}select,button{font:inherit;padding:8px;max-width:100%}button{background:#0e4b42;color:white;border:0;border-radius:8px;cursor:pointer}output{display:block;background:#e5eee5;padding:20px;border-radius:12px;white-space:pre-wrap}</style>
+</head>
+<body>
+<a href="samples.html#resilience">Back to work samples</a><h1>Operational independence assessment</h1><p>Illustrative self-assessment for a proposed resilience framework. Not an audit or compliance certification. No answers are transmitted or stored.</p><form id="assessment"><fieldset><legend>Evidence maturity</legend><p>Rate each domain: 0 absent, 1 documented, 2 internally tested, 3 independently demonstrated. Unknown is not scored.</p><div id="domains"></div></fieldset><fieldset><legend>Essential-service gates</legend><div id="gates"></div></fieldset><button type="submit">Calculate assessment</button> <button type="reset">Reset</button></form><h2>Results</h2><output id="result" aria-live="polite">Complete the assessment to see results.</output><script>
+const domains = [
+    'Infrastructure independence',
+    'Data sovereignty and independent backups',
+    'Human capability and offline workflows',
+    '90-day operational endurance',
+    'Verified recovery and governance'
+];
+
+const gates = [
+    'Essential patient data restored within 60 minutes (30 preferred)',
+    'Seven calendar days of operational history accessible',
+    'Essential workflows sustained for 90 days at safe reduced capacity'
+];
+
+function renderFields(containerId, questions, choices) {
+    const container = document.getElementById(containerId);
+    questions.forEach((question, index) => {
+        const label = document.createElement('label');
+        const select = document.createElement('select');
+        label.textContent = question + ' ';
+        select.name = containerId + index;
+        choices.forEach(([value, text]) => select.add(new Option(text, value)));
+        label.append(select);
+        container.append(label);
+    });
+}
+
+renderFields('domains', domains, [
+    ['', 'Unknown'], ['0', '0 — Absent'], ['1', '1 — Documented'],
+    ['2', '2 — Internally tested'], ['3', '3 — Independently demonstrated']
+]);
+renderFields('gates', gates, [['', 'Not verified'], ['pass', 'Pass'], ['fail', 'Fail']]);
+
+const form = document.getElementById('assessment');
+const result = document.getElementById('result');
+
+function assess(maturity, gateResults) {
+    const incomplete = maturity.includes('') || gateResults.includes('');
+    const score = maturity.includes('')
+        ? 'Incomplete'
+        : maturity.reduce((sum, value) => sum + Number(value), 0) + ' / 15';
+
+    // A critical failure must never be masked by a high maturity score.
+    let status = 'Gates passed (self-reported; not certified)';
+    if (gateResults.includes('fail')) {
+        status = 'FAIL — essential-service gate failed';
+    } else if (incomplete) {
+        status = 'NOT VERIFIED — evidence incomplete';
+    }
+
+    const priorities = [
+        ...gates.filter((_, index) => gateResults[index] !== 'pass')
+            .map(question => 'Verify or remediate: ' + question),
+        ...domains.filter((_, index) => maturity[index] !== '3')
+            .map(question => 'Strengthen evidence: ' + question)
+    ];
+
+    return { status, score, priorities };
+}
+
+form.addEventListener('submit', event => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const maturity = domains.map((_, index) => data.get('domains' + index));
+    const gateResults = gates.map((_, index) => data.get('gates' + index));
+    const assessment = assess(maturity, gateResults);
+    result.textContent = [
+        assessment.status,
+        'Maturity score: ' + assessment.score,
+        '',
+        'Priorities:',
+        ...assessment.priorities,
+        '',
+        'Assign owners, document evidence, remediate failures within the proposed 30-day window and independently retest.'
+    ].join('\n');
+});
+
+form.addEventListener('reset', () => {
+    result.textContent = 'Complete the assessment to see results.';
+});
+</script>
+</body>
+</html>
