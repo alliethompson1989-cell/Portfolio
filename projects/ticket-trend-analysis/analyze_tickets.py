@@ -14,11 +14,20 @@ def load_tickets(path):
         reader = csv.DictReader(handle)
         if not REQUIRED_FIELDS.issubset(set(reader.fieldnames or [])):
             raise ValueError(f"CSV must contain: {', '.join(sorted(REQUIRED_FIELDS))}")
-        rows = list(reader)
+        rows = [
+            {key: value.strip() if isinstance(value, str) else value
+             for key, value in row.items()}
+            for row in reader
+        ]
     if any(not all(row.get(field) for field in REQUIRED_FIELDS) for row in rows):
         raise ValueError("Every ticket must have all required fields populated")
     if len({row['id'] for row in rows}) != len(rows):
         raise ValueError("Duplicate ticket IDs found")
+    for row in rows:
+        try:
+            date.fromisoformat(row["opened_date"])
+        except ValueError as exc:
+            raise ValueError(f"Invalid opened_date for ticket {row['id']}") from exc
     return rows
 
 
@@ -34,6 +43,7 @@ def summarize(rows, as_of=date(2026, 10, 31), aging_days=14):
         if days >= aging_days:
             aged.append((row["id"], days))
     return {
+        "aging_days": aging_days,
         "total": len(rows),
         "unresolved": len(open_rows),
         "by_area": areas.most_common(),
@@ -53,7 +63,7 @@ def render(result):
     lines += [f"  {area}: {count}" for area, count in result["by_area"]]
     lines.append("\nRepeated symptoms (signals to investigate, not confirmed causes):")
     lines += [f"  {symptom}: {count}" for symptom, count in result["repeated_symptoms"]]
-    lines.append("\nOpen tickets at least 14 days old:")
+    lines.append(f"\nOpen tickets at least {result['aging_days']} days old:")
     lines += [f"  {ticket_id}: {days} days" for ticket_id, days in result["aged_open"]]
     return "\n".join(lines)
 
