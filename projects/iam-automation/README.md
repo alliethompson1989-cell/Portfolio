@@ -8,6 +8,16 @@ Three related demonstrations using synthetic HR and directory records. This is a
 | Access audit | Python | Flag stale accounts, unusual groups, duplicate usernames and missing MFA registration |
 | HR/directory reconciliation | Python | Identify missing, orphaned, terminated and misaligned identities |
 
+## Professional context
+
+This lab is a new synthetic demonstration inspired by my previous identity administration and integration support work. It is not a copy of employer code.
+
+My experience at Accenture supporting a healthcare insurance environment included creating employee accounts, using scripts for bulk account updates, assigning access by job role, comparing employee and directory records, reviewing accounts for deactivation, troubleshooting synchronization, testing scripts and automating access reports.
+
+Across my integration and technical support roles, I have also worked with automated data extraction, field mapping, reusable import templates, duplicate and missing record checks, source-to-target reconciliation, scheduled jobs, automatic notifications and verification after synchronization failures.
+
+The lab connects those experiences: a stable employee identifier joins records; role mappings establish expected access; exceptions are reported rather than silently corrected; proposed account changes require human review.
+
 ## Run locally
 
 From this directory, with Python 3.10+ and PowerShell 7:
