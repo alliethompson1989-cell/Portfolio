@@ -16,6 +16,7 @@ I bring 10+ years in technology-focused roles and 20+ years of combined technolo
 
 | Sample | Focus | Included |
 | --- | --- | --- |
+| [IAM automation lab](projects/iam-automation/) | PowerShell, Python, identity lifecycle, access auditing | Synthetic records, review-only action plans, unit tests |
 | [Ticket trend review](projects/ticket-trend-analysis/) | Python, pattern analysis, issue aging | Reproducible script, sample data, unit tests |
 | [SQL data validation](projects/sql-validation/) | SQLite, referential integrity, integration status | Schema, seed data, checks, runner |
 | [Appointment rescheduling QA](projects/qa-test-plan/) | Functional QA, regression, authorization, accessibility | Test matrix, acceptance criteria, defect report |
