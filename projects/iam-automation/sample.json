@@ -1,0 +1,71 @@
+{
+  "hr": [
+    {
+      "id": "E01",
+      "status": "active",
+      "department": "Support"
+    },
+    {
+      "id": "E02",
+      "status": "terminated",
+      "department": "IT"
+    },
+    {
+      "id": "E03",
+      "status": "active",
+      "department": "Finance"
+    },
+    {
+      "id": "E04",
+      "status": "active",
+      "department": "Finance"
+    }
+  ],
+  "directory": [
+    {
+      "id": "E01",
+      "username": "alex",
+      "enabled": true,
+      "department": "Support",
+      "groups": [
+        "helpdesk"
+      ],
+      "last_signin": "2026-12-10",
+      "mfa_registered": true
+    },
+    {
+      "id": "E02",
+      "username": "sam",
+      "enabled": true,
+      "department": "IT",
+      "groups": [
+        "it-support",
+        "global-admin"
+      ],
+      "last_signin": "2026-07-01",
+      "mfa_registered": false
+    },
+    {
+      "id": "E03",
+      "username": "casey",
+      "enabled": true,
+      "department": "Support",
+      "groups": [
+        "helpdesk"
+      ],
+      "last_signin": "2026-12-01",
+      "mfa_registered": true
+    },
+    {
+      "id": "E05",
+      "username": "ALEX",
+      "enabled": true,
+      "department": "Support",
+      "groups": [
+        "helpdesk"
+      ],
+      "last_signin": "2026-12-01",
+      "mfa_registered": true
+    }
+  ]
+}
