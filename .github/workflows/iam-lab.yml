@@ -1,0 +1,20 @@
+name: IAM lab validation
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s projects/iam-automation -v
+      - shell: pwsh
+        run: |
+          $plan = & ./projects/iam-automation/lifecycle.ps1 | ConvertFrom-Json
+          if (@($plan).Count -ne 3) { throw 'Unexpected plan count' }
+          if (($plan | Where-Object Id -eq E02).Action -ne 'ReviewDisable') { throw 'Termination check failed' }
+          if (($plan | Where-Object Id -eq E03).Action -ne 'ReviewGroupAlignment') { throw 'Role check failed' }
+          if (($plan | Where-Object Id -eq E04).Action -ne 'ReviewProvision') { throw 'Provisioning check failed' }
