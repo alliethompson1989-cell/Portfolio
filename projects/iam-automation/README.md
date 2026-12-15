@@ -1,0 +1,37 @@
+# IAM automation lab
+
+Three related demonstrations using synthetic HR and directory records. This is an AI-assisted learning and portfolio prototype, not a claim of production AD or Entra deployment. All outputs are review-only; nothing changes real accounts.
+
+| Demonstration | Tool | Purpose |
+| --- | --- | --- |
+| Joiner/mover/leaver planner | PowerShell | Propose provisioning, role alignment and disabling actions |
+| Access audit | Python | Flag stale accounts, unusual groups, duplicate usernames and missing MFA registration |
+| HR/directory reconciliation | Python | Identify missing, orphaned, terminated and misaligned identities |
+
+## Run locally
+
+From this directory, with Python 3.10+ and PowerShell 7:
+
+```sh
+python identity_lab.py audit
+python identity_lab.py reconcile
+python -m unittest -v
+pwsh -File lifecycle.ps1
+```
+
+Expected reconciliation: E02 review disable, E03 review role alignment, E04 review create, E05 review orphan. E01 is aligned but has a duplicate username; E02 has stale sign-in, extra group and missing MFA registration. The PowerShell planner proposes changes only for HR-known identities.
+
+## Design decisions
+
+Employee ID is the stable join key; usernames can change. Duplicate IDs stop processing rather than silently overwrite records. A fixed audit date makes the sample repeatable. Role mappings are an illustrative allowlist, not proof of unauthorized access. MFA registration is not proof of enforcement. Orphans may be service accounts or exceptions; review before acting. No secrets, external packages or tenant access required.
+
+## Production considerations
+
+A real implementation would need approved HR and directory connectors, least-privilege credentials, pagination, reliable sign-in data, exception handling, protected logs, explicit approvals, dry runs, retry/idempotency controls, rollback plans and tenant-specific testing. Termination handling must follow organizational policy, including session revocation and retention requirements. Group assignment must account for nested groups, privileged roles and legitimate exceptions.
+
+## Interview discussion
+
+- Why automate? Reduce manual work and make exceptions visible and repeatable.
+- Why not immediately disable an account? Data can be stale or incomplete; review and authorization prevent accidental lockouts.
+- Why PowerShell and Python? PowerShell is common for Microsoft administration; Python is useful for data comparison, validation and reporting.
+- What would I improve next? Add contract tests, approval gates, structured audit logs and a mock connector before connecting to any real directory.
