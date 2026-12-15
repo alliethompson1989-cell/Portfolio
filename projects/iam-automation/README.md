@@ -18,6 +18,12 @@ Across my integration and technical support roles, I have also worked with autom
 
 The lab connects those experiences: a stable employee identifier joins records; role mappings establish expected access; exceptions are reported rather than silently corrected; proposed account changes require human review.
 
+## How I approach automation
+
+I start by understanding what the process is supposed to accomplish and which steps are repetitive, risky or error-prone. I map inputs, outputs and decision points before choosing a tool. My scripting experience includes writing smaller scripts from scratch, adapting existing scripts, combining reusable code, consulting documentation, and using AI assistance where useful. I work with conditional logic, report generation, application calls and troubleshooting.
+
+I test normal and unusual scenarios against sample data, compare actual and expected results, investigate failures, document the workflow and monitor for further improvements. For identity automation in particular, I favor explicit approval for sensitive changes and clear exception reports over silent correction.
+
 ## Run locally
 
 From this directory, with Python 3.10+ and PowerShell 7:
